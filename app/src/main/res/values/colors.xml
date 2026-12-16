@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="table_green">#1B5E20</color>
+    <color name="table_green_dark">#0D3B11</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="suit_red">#D32F2F</color>
+    <color name="suit_black">#212121</color>
+    <color name="accent">#FFD54F</color>
+    <color name="turn_highlight">#FFEB3B</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0BEC5</color>
+    <color name="card_border">#BDBDBD</color>
+    <color name="card_border_selected">#FF6F00</color>
+</resources>

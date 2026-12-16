@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Tien Len</string>
+    <string name="you">You</string>
+    <string name="bot_1">Bot Nam</string>
+    <string name="bot_2">Bot Linh</string>
+    <string name="bot_3">Bot Minh</string>
+    <string name="play">Play</string>
+    <string name="pass">Pass</string>
+    <string name="new_round">New round</string>
+    <string name="your_turn">Your turn</string>
+    <string name="waiting">Waiting…</string>
+    <string name="must_lead_three_spades">Round starts with the 3\u2660 — your first play must include it</string>
+    <string name="invalid_play">That is not a valid play</string>
+    <string name="cannot_pass">You cannot pass — you must play</string>
+    <string name="select_cards">Tap cards to select them, then tap Play</string>
+    <string name="passed">%1$s passed</string>
+    <string name="wins_round">%1$s wins the round!</string>
+    <string name="empty_hand">%1$d cards left</string>
+</resources>
