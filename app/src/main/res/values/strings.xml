@@ -16,4 +16,8 @@
     <string name="passed">%1$s passed</string>
     <string name="wins_round">%1$s wins the round!</string>
     <string name="empty_hand">%1$d cards left</string>
+    <string name="starts">%1$s starts (holds 3\u2660)</string>
+    <string name="played_by">Played by %1$s</string>
+    <string name="thinking">%1$s is thinking…</string>
+    <string name="passed_label">Passed</string>
 </resources>
