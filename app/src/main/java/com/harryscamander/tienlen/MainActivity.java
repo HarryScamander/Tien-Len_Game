@@ -265,10 +265,6 @@ public class MainActivity extends AppCompatActivity implements TienLenGame.Liste
 
     @Override
     public void onTurnChanged(Player player, boolean canPass, boolean isFirstMoveOfRound) {
-        if (!isFirstMoveOfRound && game.getTable() == null && llTableCards.getChildCount() > 0) {
-            llTableCards.removeAllViews();
-            tvTrickInfo.setText(R.string.trick_cleared);
-        }
         resetBotHighlights();
         if (player == human) {
             tvStatus.setText(isFirstMoveOfRound

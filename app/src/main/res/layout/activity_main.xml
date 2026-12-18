@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,28 +13,29 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:padding="6dp">
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp">
 
         <TextView
             android:id="@+id/tvBtnInfo"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
             android:background="@drawable/circle_blue"
             android:gravity="center"
             android:text="\u2139"
             android:textColor="@color/text_primary"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvBtnSound"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
             android:layout_marginStart="8dp"
             android:background="@drawable/circle_dark"
             android:gravity="center"
             android:text="\uD83D\uDD0A"
-            android:textSize="16sp" />
+            android:textSize="14sp" />
 
         <Space
             android:layout_width="0dp"
@@ -48,14 +50,14 @@
             android:background="@drawable/score_panel"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp" />
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp" />
     </LinearLayout>
 
     <com.harryscamander.tienlen.ui.FanCardsView
         android:id="@+id/fanTop"
-        android:layout_width="230dp"
-        android:layout_height="72dp"
+        android:layout_width="200dp"
+        android:layout_height="56dp"
         android:layout_gravity="center_horizontal" />
 
     <TextView
@@ -64,7 +66,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:textColor="@color/text_secondary"
-        android:textSize="12sp"
+        android:textSize="11sp"
         tools:text="Bot Nam — 13 cards" />
 
     <LinearLayout
@@ -81,8 +83,8 @@
 
             <com.harryscamander.tienlen.ui.FanCardsView
                 android:id="@+id/fanLeft"
-                android:layout_width="62dp"
-                android:layout_height="160dp"
+                android:layout_width="52dp"
+                android:layout_height="120dp"
                 android:tag="vertical" />
 
             <TextView
@@ -90,7 +92,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_secondary"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 tools:text="13" />
         </LinearLayout>
 
@@ -112,7 +114,7 @@
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:scrollbars="none">
 
                 <LinearLayout
@@ -128,7 +130,7 @@
                 android:id="@+id/tvStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:gravity="center"
                 android:textColor="@color/turn_highlight"
                 android:textSize="15sp"
@@ -152,8 +154,8 @@
 
             <com.harryscamander.tienlen.ui.FanCardsView
                 android:id="@+id/fanRight"
-                android:layout_width="62dp"
-                android:layout_height="160dp"
+                android:layout_width="52dp"
+                android:layout_height="120dp"
                 android:tag="vertical" />
 
             <TextView
@@ -161,7 +163,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_secondary"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 tools:text="13" />
         </LinearLayout>
     </LinearLayout>
@@ -171,14 +173,15 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:layout_marginBottom="6dp">
+        android:paddingVertical="4dp">
 
         <Button
             android:id="@+id/btnPlay"
-            android:layout_width="150dp"
-            android:layout_height="44dp"
-            android:layout_marginEnd="48dp"
+            android:layout_width="140dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="44dp"
             android:background="@drawable/pill_play"
+            app:backgroundTint="@null"
             android:textColor="@color/text_primary"
             android:textStyle="bold"
             android:stateListAnimator="@null"
@@ -186,9 +189,10 @@
 
         <Button
             android:id="@+id/btnPass"
-            android:layout_width="150dp"
-            android:layout_height="44dp"
+            android:layout_width="140dp"
+            android:layout_height="42dp"
             android:background="@drawable/pill_pass"
+            app:backgroundTint="@null"
             android:textColor="@color/text_primary"
             android:textStyle="bold"
             android:stateListAnimator="@null"
@@ -198,7 +202,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvHand"
         android:layout_width="match_parent"
-        android:layout_height="116dp"
+        android:layout_height="104dp"
         android:clipToPadding="false"
         android:paddingHorizontal="4dp" />
 
