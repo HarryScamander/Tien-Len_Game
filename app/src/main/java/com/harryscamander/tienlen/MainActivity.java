@@ -1,15 +1,20 @@
 package com.harryscamander.tienlen;
 
+import android.media.AudioManager;
+import android.media.ToneGenerator;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -19,6 +24,7 @@ import com.harryscamander.tienlen.model.Card;
 import com.harryscamander.tienlen.model.Combination;
 import com.harryscamander.tienlen.model.Player;
 import com.harryscamander.tienlen.ui.CardAdapter;
+import com.harryscamander.tienlen.ui.FanCardsView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +32,7 @@ import java.util.List;
 public class MainActivity extends AppCompatActivity implements TienLenGame.Listener {
 
     private static final long BOT_THINK_DELAY_MS = 1100;
+    private static final int STARTING_CARDS = 13;
 
     private TienLenGame game;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -34,40 +41,41 @@ public class MainActivity extends AppCompatActivity implements TienLenGame.Liste
     private CardAdapter adapter;
     private Player human;
 
-    private TextView tvTable;
+    private FanCardsView[] fanViews;
+    private TextView[] fanInfos;
+    private LinearLayout llScoreboard;
+    private LinearLayout llTableCards;
     private TextView tvTrickInfo;
     private TextView tvStatus;
-    private TextView[] botCounts;
-    private TextView[] botPlays;
-    private LinearLayout[] botPanels;
+    private TextView tvBtnSound;
     private Button btnPlay;
     private Button btnPass;
     private Button btnNewRound;
+
+    private ToneGenerator tone;
+    private boolean soundOn = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        tvTable = findViewById(R.id.tvTable);
+        fanViews = new FanCardsView[]{
+                findViewById(R.id.fanTop),
+                findViewById(R.id.fanLeft),
+                findViewById(R.id.fanRight)};
+        fanInfos = new TextView[]{
+                findViewById(R.id.tvTopInfo),
+                findViewById(R.id.tvLeftInfo),
+                findViewById(R.id.tvRightInfo)};
+        llScoreboard = findViewById(R.id.llScoreboard);
+        llTableCards = findViewById(R.id.llTableCards);
         tvTrickInfo = findViewById(R.id.tvTrickInfo);
         tvStatus = findViewById(R.id.tvStatus);
+        tvBtnSound = findViewById(R.id.tvBtnSound);
         btnPlay = findViewById(R.id.btnPlay);
         btnPass = findViewById(R.id.btnPass);
         btnNewRound = findViewById(R.id.btnNewRound);
-
-        botPanels = new LinearLayout[]{
-                findViewById(R.id.botPanel1),
-                findViewById(R.id.botPanel2),
-                findViewById(R.id.botPanel3)};
-        botCounts = new TextView[]{
-                findViewById(R.id.botCount1),
-                findViewById(R.id.botCount2),
-                findViewById(R.id.botCount3)};
-        botPlays = new TextView[]{
-                findViewById(R.id.botPlay1),
-                findViewById(R.id.botPlay2),
-                findViewById(R.id.botPlay3)};
 
         RecyclerView rvHand = findViewById(R.id.rvHand);
         adapter = new CardAdapter();
@@ -78,8 +86,22 @@ public class MainActivity extends AppCompatActivity implements TienLenGame.Liste
         btnPlay.setOnClickListener(v -> onPlayClicked());
         btnPass.setOnClickListener(v -> onPassClicked());
         btnNewRound.setOnClickListener(v -> startGame());
+        findViewById(R.id.tvBtnInfo).setOnClickListener(v -> showRules());
+        tvBtnSound.setOnClickListener(v -> {
+            soundOn = !soundOn;
+            tvBtnSound.setText(soundOn ? "\uD83D\uDD0A" : "\uD83D\uDD07");
+        });
 
         startGame();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (tone != null) {
+            tone.release();
+            tone = null;
+        }
     }
 
     private void startGame() {
@@ -108,6 +130,7 @@ public class MainActivity extends AppCompatActivity implements TienLenGame.Liste
         }
         if (!game.play(human, selectedCards)) {
             Toast.makeText(this, R.string.invalid_play, Toast.LENGTH_SHORT).show();
+            beep(ToneGenerator.TONE_PROP_NACK);
         }
     }
 
@@ -117,43 +140,136 @@ public class MainActivity extends AppCompatActivity implements TienLenGame.Liste
         }
     }
 
+    private void showRules() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.rules_title)
+                .setMessage(R.string.rules_text)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    private void beep(int toneType) {
+        if (!soundOn) {
+            return;
+        }
+        try {
+            if (tone == null) {
+                tone = new ToneGenerator(AudioManager.STREAM_MUSIC, 80);
+            }
+            tone.startTone(toneType, 150);
+        } catch (RuntimeException e) {
+            tone = null;
+        }
+    }
+
+    private void showComboOnTable(Combination combination) {
+        llTableCards.removeAllViews();
+        LayoutInflater inflater = LayoutInflater.from(this);
+        for (Card card : combination.getCards()) {
+            View view = inflater.inflate(R.layout.item_card, llTableCards, false);
+            TextView rank = view.findViewById(R.id.tvCardRank);
+            TextView suit = view.findViewById(R.id.tvCardSuit);
+            rank.setText(card.getRank().getLabel());
+            suit.setText(card.getSuit().getSymbol());
+            int color = ContextCompat.getColor(this,
+                    card.getSuit().isRed() ? R.color.suit_red : R.color.suit_black);
+            rank.setTextColor(color);
+            suit.setTextColor(color);
+            llTableCards.addView(view);
+        }
+    }
+
+    private void rebuildScoreboard() {
+        llScoreboard.removeAllViews();
+        int colorDelta = ContextCompat.getColor(this, R.color.turn_highlight);
+        int colorPlain = ContextCompat.getColor(this, R.color.text_primary);
+        for (Player p : game.getPlayers()) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setPadding(0, 2, 0, 2);
+
+            TextView name = new TextView(this);
+            name.setText(p.getName());
+            name.setTextColor(colorPlain);
+            name.setTextSize(13);
+            LinearLayout.LayoutParams nameParams =
+                    new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            row.addView(name, nameParams);
+
+            TextView total = new TextView(this);
+            total.setText(String.valueOf(p.getTotalScore()));
+            total.setTextColor(colorPlain);
+            total.setTextSize(13);
+            total.setMinWidth(40);
+            total.setGravity(android.view.Gravity.END);
+            row.addView(total);
+
+            TextView delta = new TextView(this);
+            delta.setText(formatDelta(p.getLastDelta()));
+            delta.setTextColor(p.getLastDelta() > 0 ? colorDelta : colorPlain);
+            delta.setTextSize(13);
+            delta.setMinWidth(64);
+            delta.setGravity(android.view.Gravity.END);
+            row.addView(delta);
+
+            llScoreboard.addView(row);
+        }
+    }
+
+    private String formatDelta(int delta) {
+        return delta == 0 ? "0" : String.format("%+d", delta);
+    }
+
+    private void updateBotInfo(int botIndex, Player player) {
+        fanViews[botIndex].setCount(player.getHand().size());
+        fanInfos[botIndex].setText(getString(R.string.cards_left_fmt, player.getHand().size()));
+    }
+
+    private void resetBotHighlights() {
+        for (TextView info : fanInfos) {
+            info.setTextColor(ContextCompat.getColor(this, R.color.text_secondary));
+        }
+    }
+
     @Override
     public void onRoundStarted(List<Player> players, Player starter) {
         adapter.submitList(human.getHand());
         for (int i = 1; i < players.size(); i++) {
-            botCounts[i - 1].setText(getString(R.string.empty_hand, players.get(i).getHand().size()));
-            botPlays[i - 1].setText("");
+            updateBotInfo(i - 1, players.get(i));
         }
-        tvTable.setText("—");
+        llTableCards.removeAllViews();
         tvTrickInfo.setText(getString(R.string.starts, starter.getName()));
+        rebuildScoreboard();
     }
 
     @Override
     public void onPlayed(Player player, Combination combination) {
-        tvTable.setText(combination.toString());
+        showComboOnTable(combination);
         tvTrickInfo.setText(getString(R.string.played_by, player.getName()));
+        beep(ToneGenerator.TONE_PROP_BEEP);
         if (player == human) {
             adapter.submitList(human.getHand());
         } else {
-            int index = game.getPlayers().indexOf(player) - 1;
-            botPlays[index].setText(combination.toString());
-            botCounts[index].setText(getString(R.string.empty_hand, player.getHand().size()));
+            updateBotInfo(game.getPlayers().indexOf(player) - 1, player);
         }
     }
 
     @Override
     public void onPassed(Player player) {
+        beep(ToneGenerator.TONE_PROP_NACK);
         if (player != human) {
             int index = game.getPlayers().indexOf(player) - 1;
-            botPlays[index].setText(R.string.passed_label);
+            fanInfos[index].setText(R.string.passed_label);
         }
     }
 
     @Override
     public void onTurnChanged(Player player, boolean canPass, boolean isFirstMoveOfRound) {
-        for (LinearLayout panel : botPanels) {
-            panel.setBackground(null);
+        if (!isFirstMoveOfRound && game.getTable() == null && llTableCards.getChildCount() > 0) {
+            llTableCards.removeAllViews();
+            tvTrickInfo.setText(R.string.trick_cleared);
         }
+        resetBotHighlights();
         if (player == human) {
             tvStatus.setText(isFirstMoveOfRound
                     ? getString(R.string.must_lead_three_spades)
@@ -162,7 +278,7 @@ public class MainActivity extends AppCompatActivity implements TienLenGame.Liste
             btnPass.setEnabled(canPass);
         } else {
             int index = game.getPlayers().indexOf(player) - 1;
-            botPanels[index].setBackgroundResource(R.drawable.turn_highlight_bg);
+            fanInfos[index].setTextColor(ContextCompat.getColor(this, R.color.turn_highlight));
             tvStatus.setText(getString(R.string.thinking, player.getName()));
             btnPlay.setEnabled(false);
             btnPass.setEnabled(false);
@@ -173,6 +289,11 @@ public class MainActivity extends AppCompatActivity implements TienLenGame.Liste
     @Override
     public void onRoundEnded(Player winner) {
         handler.removeCallbacksAndMessages(null);
+        beep(ToneGenerator.TONE_CDMA_CONFIRM);
+        for (Player p : game.getPlayers()) {
+            p.addScore(STARTING_CARDS - p.getHand().size());
+        }
+        rebuildScoreboard();
         tvStatus.setText(getString(R.string.wins_round, winner.getName()));
         tvTrickInfo.setText("");
         btnPlay.setEnabled(false);
