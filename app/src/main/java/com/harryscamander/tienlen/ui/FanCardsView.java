@@ -56,10 +56,11 @@ public class FanCardsView extends View {
         float spaceW = horizontal ? w : h;
         float spaceH = horizontal ? h : w;
         float cardH = spaceH * 0.88f;
-        float cardW = cardH * 0.68f;
+        float cardW = Math.min(cardH * 0.68f, spaceW * 0.5f);
+        cardH = cardW / 0.68f;
         float spread = spaceW - cardW;
-        float step = count > 1 ? Math.min(cardW * 0.30f, spread / (count - 1)) : 0f;
-        float startX = (spaceW - (cardW + step * (count - 1))) / 2f;
+        float step = count > 1 ? Math.max(0f, Math.min(cardW * 0.30f, spread / (count - 1))) : 0f;
+        float startX = Math.max(0f, (spaceW - (cardW + step * (count - 1))) / 2f);
 
         for (int i = 0; i < count; i++) {
             float left = startX + i * step;
