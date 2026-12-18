@@ -7,6 +7,8 @@ public class Player {
     private final String name;
     private final boolean human;
     private final List<Card> hand = new ArrayList<>();
+    private int totalScore;
+    private int lastDelta;
 
     public Player(String name, boolean human) {
         this.name = name;
@@ -23,5 +25,23 @@ public class Player {
 
     public List<Card> getHand() {
         return hand;
+    }
+
+    public int getTotalScore() {
+        return totalScore;
+    }
+
+    public void addScore(int delta) {
+        lastDelta = delta;
+        totalScore += delta;
+    }
+
+    public int getLastDelta() {
+        return lastDelta;
+    }
+
+    public void resetScores() {
+        totalScore = 0;
+        lastDelta = 0;
     }
 }

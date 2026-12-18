@@ -20,4 +20,8 @@
     <string name="played_by">Played by %1$s</string>
     <string name="thinking">%1$s is thinking…</string>
     <string name="passed_label">Passed</string>
+    <string name="rules_title">How to play</string>
+    <string name="rules_text">Each player gets 13 cards. The holder of 3\u2660 leads, and the first play must include it. Beat the table with a higher combination of the same type (singles, pairs, triples, quads, runs of 3+, consecutive-pair runs) or pass. Quads and consecutive-pair runs chop 2s. When everyone else passes, you lead anything. First to empty their hand wins the round and scores 13 minus each opponent\u2019s cards left.</string>
+    <string name="cards_left_fmt">%1$d cards</string>
+    <string name="trick_cleared">Trick won — lead anything</string>
 </resources>
