@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#FFD54F</color>
+    <color name="card_border">#BDBDBD</color>
+    <color name="card_border_selected">#FF6F00</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="ic_launcher_background">#1B5E20</color>
+    <color name="suit_black">#212121</color>
+    <color name="suit_red">#D32F2F</color>
+    <color name="table_green">#1B5E20</color>
+    <color name="table_green_dark">#0D3B11</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0BEC5</color>
+    <color name="turn_highlight">#FFEB3B</color>
+    <string name="app_name">Tien Len</string>
+    <string name="bot_1">Bot Nam</string>
+    <string name="bot_2">Bot Linh</string>
+    <string name="bot_3">Bot Minh</string>
+    <string name="cannot_pass">You cannot pass — you must play</string>
+    <string name="empty_hand">%1$d cards left</string>
+    <string name="invalid_play">That is not a valid play</string>
+    <string name="must_lead_three_spades">Round starts with the 3\u2660 — your first play must include it</string>
+    <string name="new_round">New round</string>
+    <string name="pass">Pass</string>
+    <string name="passed">%1$s passed</string>
+    <string name="passed_label">Passed</string>
+    <string name="play">Play</string>
+    <string name="played_by">Played by %1$s</string>
+    <string name="select_cards">Tap cards to select them, then tap Play</string>
+    <string name="starts">%1$s starts (holds 3\u2660)</string>
+    <string name="thinking">%1$s is thinking…</string>
+    <string name="waiting">Waiting…</string>
+    <string name="wins_round">%1$s wins the round!</string>
+    <string name="you">You</string>
+    <string name="your_turn">Your turn</string>
+    <style name="Theme.TienLen" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/table_green_dark</item>
+        <item name="colorPrimary">@color/table_green</item>
+        <item name="colorOnPrimary">@color/text_primary</item>
+        <item name="colorSecondary">@color/accent</item>
+    </style>
+</resources>
